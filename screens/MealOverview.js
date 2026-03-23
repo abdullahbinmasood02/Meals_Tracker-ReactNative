@@ -1,7 +1,8 @@
 import { MEALS,CATEGORIES } from "../dummy-data/dummy-data";  
 import { StyleSheet,View,Text,FlatList } from "react-native";
-import MealItem from "../components/MealItem";
+import MealItem from "../components/MealsList/MealItem";
 import {useLayoutEffect } from "react";
+import MealsList from "../components/MealsList/MealsList";
 
 const MealOverview = ({route,navigation}) =>{
 
@@ -11,7 +12,8 @@ const MealOverview = ({route,navigation}) =>{
         title:category.title
     })
     },[route.params.categoryID,navigation])
-    const getCategory=()=>{
+
+     const getCategory=()=>{
 
         return CATEGORIES.find((category)=>{
 
@@ -20,65 +22,17 @@ const MealOverview = ({route,navigation}) =>{
     }
 
     
-    
-
-    const filterMeals=()=>{
-
-        let data=MEALS.filter((meal)=>{
-
-            return meal.categoryIds.includes(route.params.categoryID)
-        })
-
-        return data;
-    }
 
     return(
 
-
-        <View style={styles.appContainer}>
-
-            <FlatList
-            style={styles.flatlist}
-            // contentContainerStyle={{alignItems:'center'}}
-            data={filterMeals()}
-            renderItem={({item})=>{
-
-                return(
-
-                
-                    <MealItem item={item}/>
-                )
-            }}
-            keyExtractor={(item)=>item.id.toString()}
-            
-            
-            
-            
-            />
-
-
-
-        </View>
+        <MealsList isFavScreen={false} IDS={[route.params.categoryID]}/>
+       
     )
 
 
 
 }
 
-const styles=StyleSheet.create({
 
-    appContainer:{
-
-        flex:1,
-        
-        
-        marginTop:30
-    },
-    flatlist:{
-        flex:1,
-        width:'100%'
-        
-    }
-})
 
 export default MealOverview;

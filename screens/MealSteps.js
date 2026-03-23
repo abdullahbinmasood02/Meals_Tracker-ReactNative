@@ -2,13 +2,28 @@ import { Button,Image,View,Text,StyleSheet,FlatList } from "react-native";
 import { useEffect } from "react";
 import { useLayoutEffect } from "react";
 import IconButton from "../components/IconButton";
+import { useContext } from "react";
+import { FavouritesContext } from "../store/context/favourites-context";
 
 const MealSteps=({navigation,route})=>{
 
+    const id=route.params.id;
+
+    const favMealCtx=useContext(FavouritesContext)
 
     const headerButton = () =>{
 
-        console.log("pressed")
+        if(isFavourite(id)){
+            favMealCtx.removeFavourite(id)
+        }
+        else{
+            favMealCtx.addFavourite(id)
+        }
+    }
+
+    const isFavourite=(id)=>{
+
+        return favMealCtx.ids.includes(id);
     }
 
     useLayoutEffect(()=>{
@@ -17,14 +32,14 @@ const MealSteps=({navigation,route})=>{
             title:route.params.mealName,
             headerRight:()=>{
 
-                return <IconButton icon="star" color="white" onPress={headerButton}/>
+                return <IconButton icon={isFavourite(id)?"star":'star-outline'} color="white" onPress={headerButton}/>
                 
             
             }
     
         })
 
-    },[route.params.mealName,navigation,headerButton])
+    },[route.params.mealName,navigation,headerButton,favMealCtx.ids])
     return(
 
         <View style={styles.appContainer}>

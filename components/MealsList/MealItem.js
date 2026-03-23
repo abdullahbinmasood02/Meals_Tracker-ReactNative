@@ -41,7 +41,7 @@ const MealItem= ({item}) => {
         <View>
             <Pressable onPress={()=>{
 
-                navigation.navigate("Meal Steps",{mealName:item.title,MealSteps:item.steps,mealImage:item.imageUrl})
+                navigation.navigate("Meal Steps",{id:item.id,mealName:item.title,MealSteps:item.steps,mealImage:item.imageUrl})
             }} style={({pressed})=>pressed?[styles.Button,{opacity:0.85}]:[styles.Button]}>
 
                 <Text style={{padding:10,fontFamily:'AmericanTypewriter-Condensed',color:'white'}}>

@@ -9,7 +9,7 @@ import { Text,Button} from "react-native";
 import {createDrawerNavigator} from '@react-navigation/drawer'
 import Favourites from "./screens/Favourites";
 import {Ionicons} from '@expo/vector-icons'
-
+import FavoriteContextProvider from './store/context/favourites-context'
 
 
 const Stack = createStackNavigator();
@@ -54,20 +54,21 @@ const App = () =>{
 <>
     <StatusBar style='light'/>
     <View style={styles.appContainer}>
+    <FavoriteContextProvider>
+      <NavigationContainer>
 
-    <NavigationContainer>
-
-      <Stack.Navigator screenOptions={{
-          headerStyle:{backgroundColor:'#351401'},
-        headerTintColor:'white',
-        cardStyle:{backgroundColor:'#3f2f25'}
-              }}>
-        <Stack.Screen name="Drawer screen" component={DrawerNavigator}
-        options={{headerShown:false}}/>
-        <Stack.Screen name="Meal OverView" component={MealOverview}/>
-        <Stack.Screen name="Meal Steps" component={MealSteps}/>
-      </Stack.Navigator>
-    </NavigationContainer>
+        <Stack.Navigator screenOptions={{
+            headerStyle:{backgroundColor:'#351401'},
+          headerTintColor:'white',
+          cardStyle:{backgroundColor:'#3f2f25'}
+                }}>
+          <Stack.Screen name="Drawer screen" component={DrawerNavigator}
+          options={{headerShown:false}}/>
+          <Stack.Screen name="Meal OverView" component={MealOverview}/>
+          <Stack.Screen name="Meal Steps" component={MealSteps}/>
+        </Stack.Navigator>
+      </NavigationContainer>
+    </FavoriteContextProvider>
 
     </View>
     </>
