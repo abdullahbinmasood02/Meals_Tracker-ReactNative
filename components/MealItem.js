@@ -1,7 +1,10 @@
 import { Image,View,StyleSheet,Text, Pressable } from "react-native";
 import { Button } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 const MealItem= ({item}) => {
+
+    const navigation=useNavigation()
 
     return(
 
@@ -20,20 +23,7 @@ const MealItem= ({item}) => {
 
             <Text style={styles.Title}>
                 {item.title}
-                {/* {item.id}
-                 item.id = id; */}
     
-{/*     
-    item.imageUrl
-   
-    
-    item.duration
-    item.complexity 
-    item.affordability
-    item.isGlutenFree 
-    item.isVegan 
-    item.isVegetarian 
-    item.isLactoseFree */}
         </Text>
 
         <View style={styles.detailsContainer}>
@@ -49,8 +39,15 @@ const MealItem= ({item}) => {
         </View>
 
         <View>
-            <Pressable style={styles.Button}>
-                <Text style={{padding:10,fontFamily:'AmericanTypewriter-Condensed',color:'white'}}>View Preparation Steps</Text>
+            <Pressable onPress={()=>{
+
+                navigation.navigate("Meal Steps",{mealName:item.title,MealSteps:item.steps,mealImage:item.imageUrl})
+            }} style={({pressed})=>pressed?[styles.Button,{opacity:0.85}]:[styles.Button]}>
+
+                <Text style={{padding:10,fontFamily:'AmericanTypewriter-Condensed',color:'white'}}>
+                    View Preparation Steps
+                </Text>
+
             </Pressable>
         </View>
 
